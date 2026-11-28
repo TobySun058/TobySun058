@@ -422,6 +422,18 @@ body{background-image:radial-gradient(#dce4e7 0.7px,transparent 0.7px);backgroun
 @media(max-width:930px){.hero{gap:23px}.hero-profile{max-width:none}.lab{max-width:460px}.header-links{gap:13px}}
 @media(max-width:620px){.hero{padding-top:29px}.hero-summary{font-size:15px}.hero h1{font-size:36px}.header-links a:first-child,.header-links a:nth-child(3){display:inline}.header-links{gap:10px;font-size:11px}.hobbies{grid-template-columns:1fr}.item-meta{white-space:normal;max-width:90px;text-align:right}.brand{font-size:13px}}
 @media(max-width:430px){.header-links a:nth-child(3){display:none}.hero h1{font-size:33px}}
+
+.comparison{margin:0 0 25px;padding:16px;background:#f2f6f8;border:1px solid var(--line);border-radius:8px}
+.comparison figcaption{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:15px}
+.comparison figcaption small{display:block;margin-top:4px;font:11px/1.4 "SFMono-Regular",Consolas,monospace;color:var(--muted)}
+.comparison-row{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:12px;font-size:12px;color:var(--ink)}
+.comparison-row strong{font-variant-numeric:tabular-nums}
+.comparison-track{grid-column:1/-1;height:7px;background:#d9e4ea;border-radius:2px;overflow:hidden}
+.comparison-track div{height:100%;background:#315ab3;border-radius:2px}
+.comparison-row+ .comparison-row .comparison-track div{background:#8a9ba9}
+.detail-section p,.detail-section li{font-size:14px;line-height:1.65}
+.item-card:hover{background:#f2f6fa}
+.item-card:focus-visible{outline-color:#315ab3}
 </style>
 </head>
 <body>
@@ -440,14 +452,14 @@ body{background-image:radial-gradient(#dce4e7 0.7px,transparent 0.7px);backgroun
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">AI systems / robot learning / nonlinear control</p>
-      <h1 id="hero-title">Building intelligent systems that can reason, plan, and act.</h1>
-      <p class="hero-summary">I develop nonlinear control and motion-planning algorithms, investigate how learned world models represent physical dynamics, and build efficient infrastructure for AI systems. My interests span reliable autonomy and the computational systems that make it practical.</p>
+      <h1 id="hero-title">Building AI systems that can learn, plan, and act.</h1>
+      <p class="hero-summary">I develop nonlinear control and motion-planning algorithms, investigate how learned world models represent physical dynamics, and build efficient infrastructure for AI systems. I’m interested in connecting learning, planning, and control to make autonomous systems more reliable.</p>
       <div class="hero-actions"><a class="section-link" href="#research">Research</a><a class="section-link" href="#work">Engineering</a><a class="section-link" href="#projects">Projects</a><a class="section-link" href="#beyond">Beyond the lab</a></div>
     </div>
     <div class="hero-profile" aria-label="Education">
       <div class="profile-school">Washington University in St. Louis</div>
       <div class="profile-degree">Systems Science &amp; Engineering + Applied Mathematics</div>
-      <div class="profile-meta">CS minor · Expected May 2027</div>
+      <div class="profile-meta">CS minor · GPA 3.99/4.00 · Expected May 2027</div>
       <div class="lab" aria-label="Interactive illustrative motion-control demo">
         <div class="lab-top"><span>01 / TRAJECTORY SANDBOX</span><button type="button" class="lab-reset" id="lab-reset">Reset</button></div>
         <svg id="trajectory-lab" viewBox="0 0 340 156" role="img" aria-label="Illustrative unicycle tracking sandbox. Move your pointer inside or use arrow keys to set a target." tabindex="0">
@@ -460,7 +472,7 @@ body{background-image:radial-gradient(#dce4e7 0.7px,transparent 0.7px);backgroun
           <g id="robot-point" transform="translate(100 104) rotate(-25)"><path d="M10 0L-7 -6L-5 0L-7 6Z" fill="#256c58" stroke="#fff"/></g>
         </svg>
         <p class="lab-caption">Move your pointer inside the grid, tap a target, or use arrow keys. A simulated robot tracks your target with bounded linear and angular velocity. Illustrative demo, not a research benchmark.</p>
-        <div class="lab-readout" id="lab-readout">MODEL: UNICYCLE / TARGET TRACKING</div>
+        <div class="lab-readout" id="lab-readout">MODEL: UNICYCLE</div>
       </div>
     </div>
   </section>
@@ -471,9 +483,9 @@ body{background-image:radial-gradient(#dce4e7 0.7px,transparent 0.7px);backgroun
     <h2 id="beyond-title">Life outside engineering.</h2>
     <p class="beyond-intro">A few things I enjoy when I step away from research and code.</p>
     <div class="hobbies">
-      <article class="hobby"><p class="eyebrow">01 / Team sport</p><h3>Football (soccer)</h3><p>I play pickup and intramural soccer, and enjoy bringing people together through the game.</p></article>
+      <article class="hobby"><p class="eyebrow">01 / Team sport</p><h3>Football (soccer)</h3><p>I play pickup and intramural soccer, organize a community of around 100 players, and enjoy the teamwork of competitive football.</p></article>
       <article class="hobby"><p class="eyebrow">02 / On the course</p><h3>Golf</h3><p>I enjoy playing golf and working on my game.</p></article>
-      <article class="hobby"><p class="eyebrow">03 / Music</p><h3>Piano</h3><p>Playing piano is one of my favorite ways to spend time away from the screen.</p></article>
+      <article class="hobby"><p class="eyebrow">03 / Music</p><h3>Piano</h3><p>I enjoy playing piano as a creative outlet away from engineering.</p></article>
     </div>
   </section>
 </main>
@@ -492,329 +504,594 @@ body{background-image:radial-gradient(#dce4e7 0.7px,transparent 0.7px);backgroun
 
 <script>
 window.PORTFOLIO_DATA = {
-  categories: [
+  "categories": [
     {
-      id: "work",
-      title: "Work",
-      subtitle: "AI infrastructure and hands-on engineering.",
-      accent: "green",
-      items: [
+      "id": "research",
+      "title": "Research",
+      "subtitle": "Mathematical methods, learned representations, and reliable autonomy.",
+      "accent": "blue",
+      "items": [
         {
-          id: "zup",
-          title: "Z-UP",
-          role: "AI Engineering Intern",
-          meta: "2025 — 2026",
-          summary: "Distributed A2A infrastructure for agents running across machines, frameworks, and model backends.",
-          highlights: ["10+ agent integrations", "8,000+ MCP servers", "20+ reusable skills"],
-          tags: ["Agents", "A2A", "MCP", "Docker"],
-          detail: {
-            overview: "I helped build Z-UP's distributed Agent-to-Agent platform, connecting agents running on different machines and environments through a shared network.",
-            built: [
-              "Integrated 10+ open-source agents by building adapters and Agent Cards for discovery.",
-              "Built reusable workflows and templates to make future integrations faster across frameworks and APIs.",
-              "Worked on an agent builder that selected tools from an index of 8,000+ MCP servers and 20+ skills, generated configs, and launched deployable agents with Docker.",
-              "Contributed to a planner that decomposed requests into steps, selected agents for each step, and passed outputs between agents end-to-end."
-            ],
-            impact: [
-              "Turned one-off agent integrations into reusable infrastructure across multiple frameworks and deployment environments.",
-              "Helped move an early A2A concept toward product demos and private enterprise deployments."
-            ],
-            stack: ["Python", "Docker", "MCP", "A2A", "Distributed Systems", "LLMs"],
-            note: "Only resume-level details are shown here; internal architecture, deployment details, and company code remain private.",
-            links: [
-              {label:"Z-UP Market", href:"https://www.z-up.com/market"}
-            ]
-          }
-        },
-        {
-          id: "washu-racing",
-          title: "WashU Racing",
-          role: "Aerodynamics & Composites Engineer",
-          meta: "Aug 2024 — Present",
-          summary: "Formula SAE work focused on rear-wing tension-wire design, endplate CFD, wind-tunnel testing, and carbon-fiber composites.",
-          highlights: ["Tension-wire design", "Endplate CFD + wind tunnel", "Carbon-fiber composites"],
-          tags: ["CFD", "Composites", "Mechanical Design", "Formula SAE"],
-          detail: {
-            overview: "I work on WashU Racing's Formula SAE car, mainly across aerodynamic design, CFD, wind-tunnel testing, and hands-on composite fabrication.",
-            built: [
-              "Designed the tension-wire system for the rear wing.",
-              "Performed CFD analysis on rear-wing endplate geometries to guide aerodynamic design decisions.",
-              "Fabricated a range of carbon-fiber composite components, including the undertray, rear wing, front wing, and nosecone."
-            ],
-            impact: [
-              "Supported aerodynamic development by connecting design and CFD work with wind-tunnel testing.",
-              "Built hands-on experience taking aerodynamic components from analysis and design into physical composite parts."
-            ],
-            stack: ["CFD", "Wind Tunnel Testing", "Composite Manufacturing", "Mechanical Design", "Carbon Fiber", "Formula SAE"]
-          }
-        },
-        {
-          id: "att",
-          title: "AT&T",
-          role: "AI Engineering Intern",
-          meta: "Summer 2024",
-          summary: "Long-context LLM training and inference across multi-GPU and multi-node systems.",
-          highlights: ["10K → 150K context", "4× faster inference", "50% lower memory"],
-          tags: ["PyTorch", "CUDA", "FlashAttention", "Parallelism"],
-          detail: {
-            overview: "I worked on scaling LLM training and inference, focusing on attention bottlenecks, long-context processing, and GPU memory efficiency.",
-            built: [
-              "Analyzed Transformer attention memory bottlenecks and model execution behavior.",
-              "Applied tensor parallelism, FlashAttention, quantization, and data/model parallelism.",
-              "Generalized the optimization approach across LLaMA, Mistral, Qwen, GLM, and LLaVA-style model families."
-            ],
-            impact: [
-              "Extended supported context length from 10K to 150K tokens.",
-              "Improved inference speed by 4× and reduced memory usage by 50%."
-            ],
-            stack: ["PyTorch", "CUDA", "Tensor Parallelism", "FlashAttention", "Quantization", "Distributed Training"],
-            note: "Only public, resume-level details are shown here; implementation specifics remain proprietary.",
-            links: [
-            ]
-          }
-        }
-      ]
-    },
-    {
-      id: "research",
-      title: "Research",
-      subtitle: "Mathematical methods, learning systems, and experimental evidence.",
-      accent: "blue",
-      items: [
-        {
-          id: "gramian",
-          title: "Nonlinear Gramian Steering",
-          role: "WashU Ching Lab",
-          meta: "Jan 2026 — Present",
-          summary: "Structure-exploiting minimum-energy steering for nonlinear robotic systems, with numerical solvers and kinodynamic planning benchmarks.",
-          highlights: ["298/300 3D transfers", "9.76 ms median successful solve", "60/60 RRT* trials"],
-          tags: ["Robotics", "Nonlinear Control", "Motion Planning"],
-          detail: {
-            overview: "Kinodynamic planners repeatedly solve constrained state-to-state steering problems. I investigate how trajectory-dependent Gramians and structure-exploiting formulations can make these computations more reliable and computationally practical for nonlinear robotic systems.",
-            builtLabel: "Methods and experiments",
-            built: [
-              "Derived reduced minimum-energy steering formulations for 3D kinematic and 5D dynamic unicycles, exploiting structure in their terminal constraints.",
-              "Implemented and benchmarked mixed-Gramian solvers using damped Picard iteration, Anderson acceleration, and Newton–Krylov methods against PMP shooting.",
+          "id": "gramian",
+          "title": "Nonlinear Gramian Steering",
+          "role": "WashU · Ching Lab",
+          "meta": "2026 — Present",
+          "summary": "Structure-exploiting minimum-energy steering for nonlinear robotic systems and kinodynamic motion planning.",
+          "highlights": [
+            "298/300 3D transfers",
+            "9.76 ms median successful solve",
+            "60/60 RRT* trials"
+          ],
+          "tags": [
+            "Nonlinear Control",
+            "Optimization",
+            "Robotics"
+          ],
+          "detail": {
+            "overview": "Kinodynamic planners repeatedly solve constrained state-to-state steering problems. I investigate how trajectory-dependent Gramians and reduced formulations can improve the computational performance of nonlinear steering.",
+            "built": [
+              "Derived reduced minimum-energy formulations for 3D kinematic and 5D dynamic unicycles, exploiting structure in their terminal constraints.",
+              "Implemented mixed-Gramian solvers using damped Picard iteration, Anderson acceleration, and Newton–Krylov methods, and benchmarked against Pontryagin’s Minimum Principle (PMP) shooting.",
               "Developed Gramian-guided costate reinitialization for PMP shooting and integrated local steering into kinodynamic RRT*."
             ],
-            impactLabel: "Results and limitations",
-            impact: [
-              "The structure-exploiting mixed-Gramian solver with Anderson acceleration converged on 298 of 300 tested 3D transfers (99.3%), with a median successful-solve runtime of 9.76 ms.",
+            "impact": [
+              "On 300 tested 3D transfers, the structure-exploiting mixed-Gramian solver with Anderson acceleration solved 298, with a median successful-solve runtime of 9.76 ms.",
               "Gramian-guided costate reinitialization solved 238 of 240 tested 5D transfers, versus 217 of 240 with perturbation restarts.",
               "Kinodynamic RRT* with mixed-Gramian steering found valid paths in all 60 trials across three environments under a 60-second per-trial budget."
             ],
-            stackLabel: "Methods",
-            stack: ["Python", "JAX", "Nonlinear Control", "RRT*", "PMP Shooting", "Numerical Optimization"],
-            note: "First-author manuscript in preparation: Nonlinear Gramian Steering for Kinodynamic Motion Planning. Results are specific to the tested benchmarks and do not establish global minimum-energy optimality.",
-            links: []
+            "stack": [
+              "Python",
+              "JAX",
+              "Nonlinear Control",
+              "RRT*",
+              "PMP Shooting",
+              "Numerical Optimization"
+            ],
+            "builtLabel": "Technical contributions",
+            "impactLabel": "Benchmark results",
+            "note": "First-author manuscript in preparation: Nonlinear Gramian Steering for Kinodynamic Motion Planning. These numerical benchmarks do not establish global minimum-energy optimality.",
+            "comparison": {
+              "title": "5D shooting restart success",
+              "unit": "successful transfers / 240",
+              "max": 240,
+              "rows": [
+                [
+                  "Gramian-guided",
+                  238
+                ],
+                [
+                  "Perturbation",
+                  217
+                ]
+              ]
+            }
           }
         },
         {
-          id: "world-models",
-          title: "Interpreting Physical World Models",
-          role: "CMU Min Xu Lab",
-          meta: "Aug 2026 — Present",
-          summary: "Testing what pretrained action-conditioned world models encode about future physical states and how they use history and actions.",
-          highlights: ["9.38 px center error", "84.4% latent pairing", "2.567 px interaction gain"],
-          tags: ["World Models", "Mechanistic Interpretability", "Robot Learning"],
-          detail: {
-            overview: "I investigate whether pretrained action-conditioned world models contain and use physically meaningful representations for robotic manipulation. With V-JEPA 2-AC on DROID trajectories and DINO-WM / JEPA-WM on PushT, I separate decodable predictive information from evidence for causal internal mechanisms.",
-            builtLabel: "Experiments",
-            built: [
-              "Built matched counterfactual evaluations that control visual history, robot actions, and observation conditions; used latent interventions and activation patching to test prediction sensitivity.",
-              "Trained physical-state readouts on held-out simulated PushT families to recover future block position and orientation from predicted representations, with matched history-and-action and constant-velocity baselines.",
-              "Tested history-dependent prediction and history–action interaction effects, while checking failure cases where predicted action effects did not outperform simpler baselines."
+          "id": "world-models",
+          "title": "Action-Conditioned World Models",
+          "role": "CMU · Min Xu Lab",
+          "meta": "Aug 2026 — Present",
+          "summary": "Counterfactual tests of what pretrained robotic world models encode and how they use visual history and actions.",
+          "highlights": [
+            "9.38 vs 12.91 px",
+            "84.4% vs 67.2% pairing",
+            "V-JEPA 2-AC interventions"
+          ],
+          "tags": [
+            "World Models",
+            "Interpretability",
+            "Robot Learning"
+          ],
+          "detail": {
+            "overview": "Do pretrained world models use physically relevant information when predicting the consequences of robot actions? I study this question by separating information that can be decoded from latent representations from evidence that the models actually use it.",
+            "built": [
+              "Designed matched counterfactual evaluations on DINO-WM (PushT) and V-JEPA 2-AC (DROID) to isolate the effects of visual history and robot actions.",
+              "Trained supervised physical-state readouts and compared predictions against matched history-and-action and persistence baselines.",
+              "Used history swaps, action interventions, and latent analysis to probe history dependence and action sensitivity; evaluated failure cases on a counterfactual MuJoCo benchmark."
             ],
-            impactLabel: "Findings and limitations",
-            impact: [
-              "A predicted-feature readout achieved 9.383 px block-center error, versus 12.906 px for a matched history-and-action baseline; physical pair-assignment accuracy reached 89.1% across 128 held-out simulation families.",
-              "On a separate 64-pair confirmation set, DINO-WM achieved 84.4% future-latent pair assignment, versus 67.2% for a persistence baseline; swapping histories sharply reduced accuracy.",
-              "On 128 matched cases, history–action interaction error fell from 11.256 to 8.689 px versus an input baseline (mean improvement: 2.567 px; 95% CI [1.497, 3.643]). Action-effect prediction remained worse than its baseline; this does not establish an internal causal physical mechanism."
+            "impact": [
+              "On held-out PushT simulation families, a predicted-feature readout achieved 9.38 px object-center error versus 12.91 px for a matched history-and-action baseline.",
+              "On a separate 64-pair confirmation set, DINO-WM achieved 84.4% future-latent pair assignment versus 67.2% for persistence.",
+              "V-JEPA 2-AC evaluations revealed sensitivity to gripper-action direction, while counterfactual tests also exposed limitations in physical action-effect prediction."
             ],
-            stackLabel: "Methods",
-            stack: ["PyTorch", "V-JEPA 2-AC", "DINO-WM", "JEPA-WM", "DROID", "PushT", "Activation Patching"],
-            note: "Research in progress, targeting a 2027 conference submission (not yet submitted). Physical-state readouts use supervised labels and simulated occlusions; decodability alone is not evidence of a causal physical mechanism.",
-            links: []
+            "stack": [
+              "PyTorch",
+              "DINO-WM",
+              "V-JEPA 2-AC",
+              "DROID",
+              "PushT",
+              "MuJoCo",
+              "Counterfactual Evaluation"
+            ],
+            "builtLabel": "Experimental design",
+            "impactLabel": "Findings",
+            "note": "Research in progress. Decodable physical information and intervention sensitivity alone do not establish an internal causal physical mechanism.",
+            "comparison": {
+              "title": "Future-latent pair assignment",
+              "unit": "accuracy (%) · 64-pair confirmation set",
+              "max": 100,
+              "rows": [
+                [
+                  "DINO-WM",
+                  84.4
+                ],
+                [
+                  "Persistence",
+                  67.2
+                ]
+              ]
+            }
           }
         },
         {
-          id: "gradient",
-          title: "Controlled Gradient Flow",
-          role: "WashU Ching Lab",
-          meta: "Spring 2026",
-          summary: "Using minimum control energy to characterize nonconvex loss landscapes.",
-          highlights: ["1,000+ JAX simulations", "Energy basin maps", "Control-affine GD"],
-          tags: ["Optimization", "Control", "JAX"],
-          detail: {
-            overview: "I reframed gradient descent as a control-affine dynamical system and used minimum control energy as a lens for understanding the geometry of nonconvex loss landscapes.",
-            builtLabel: "What I did",
-            built: [
-              "Solved minimum-energy transfers between neighboring states across a sampled 2D nonconvex loss landscape to construct a local steering-difficulty field.",
-              "Built an energy-basin atlas by smoothing the local energy field, grouping states by descent to local energy sinks, and computing cumulative accessibility on an energy-weighted graph.",
-              "Compared controlled trajectories with feedback linearization, almost-minimum control, gradient descent, momentum, and stochastic gradient descent across 1,000+ JAX simulations."
+          "id": "robotplanning",
+          "title": "Language-Conditioned Robot Planning",
+          "role": "WashU · Kantaros Robotics Lab",
+          "meta": "Jan — Jul 2025",
+          "summary": "Reinforcement learning for executable robot plans, with a focus on policy behavior and reliability.",
+          "highlights": [
+            "PPO fine-tuning",
+            "Reward and entropy analysis",
+            "BabyAI-Text"
+          ],
+          "tags": [
+            "RL",
+            "LLMs",
+            "Robotics"
+          ],
+          "detail": {
+            "overview": "I investigated how language models generate actions in instruction-following environments and why plausible language output can still produce unreliable robot behavior.",
+            "built": [
+              "Fine-tuned language models including Gemma, Qwen, and DeepSeek with PPO in BabyAI-Text.",
+              "Experimented with reward design, entropy regularization, and observation–action history.",
+              "Analyzed policy behavior during training, including action repetition, negative rewards, and entropy collapse."
             ],
-            impactLabel: "Result",
-            impact: [
-              "Minimum control energy exposed directional difficulty, basin transitions, and local traversability that are not apparent from loss values alone."
+            "impact": [
+              "Observed a failure mode in an early Gemma training run: the policy repeatedly selected forward actions despite negative rewards as its action entropy decreased.",
+              "This motivated further questions about whether language-conditioned policies represent action consequences and use feedback effectively."
             ],
-            stackLabel: "Methods",
-            stack: ["JAX", "Optimization", "Control Theory", "Numerical Simulation"],
-            links: [
-              {label:"GitHub", href:"https://github.com/TobySun058/controlled-gradient-flow"}
+            "stack": [
+              "Python",
+              "LLMs",
+              "PPO",
+              "Reinforcement Learning",
+              "BabyAI-Text"
+            ],
+            "builtLabel": "Experiments",
+            "impactLabel": "Observations",
+            "note": "The cause of the observed policy collapse remains unresolved; no claim of improved generalization or guaranteed reliability is made."
+          }
+        },
+        {
+          "id": "gradient",
+          "title": "Controlled Gradient Flow",
+          "role": "WashU · Ching Lab",
+          "meta": "Spring 2026",
+          "summary": "Minimum control energy as a lens for studying the geometry and accessibility of nonconvex loss landscapes.",
+          "highlights": [
+            "Energy Basin Atlas",
+            "1,000+ JAX simulations",
+            "Control-affine dynamics"
+          ],
+          "tags": [
+            "Optimization",
+            "Control Theory",
+            "JAX"
+          ],
+          "detail": {
+            "overview": "This earlier project reframed gradient descent as a control-affine dynamical system and used minimum-energy transfers to study local accessibility in a nonconvex landscape.",
+            "built": [
+              "Solved minimum-energy transfers between sampled neighboring states to construct a local steering-difficulty field.",
+              "Built an Energy Basin Atlas using smoothed local energy, descent to energy sinks, and an energy-weighted graph.",
+              "Compared controlled trajectories against gradient descent, momentum, stochastic gradient descent, feedback linearization, and almost-minimum control in numerical experiments."
+            ],
+            "impact": [
+              "The atlas exposed directional steering difficulty and accessibility patterns not apparent from loss values alone."
+            ],
+            "stack": [
+              "JAX",
+              "Numerical Optimization",
+              "Control Theory",
+              "Graph Methods"
+            ],
+            "builtLabel": "Methods",
+            "impactLabel": "Takeaway",
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/TobySun058/controlled-gradient-flow"
+              }
             ]
-          }
-        },
-        {
-          id: "robotplanning",
-          title: "VLM / LLM Robot Planning",
-          role: "WashU Kantaros Lab",
-          meta: "2025",
-          summary: "Perception, long-horizon planning, RL fine-tuning, and reliability for robot execution.",
-          highlights: ["−23% human intervention", "+21% autonomous execution"],
-          tags: ["VLM", "LLM", "RL", "Robotics"],
-          detail: {
-            overview: "I worked on a robotic planning framework that used VLMs for environment perception and LLMs for long-horizon action generation.",
-            builtLabel: "What I did",
-            built: [
-              "Fine-tuned models with reinforcement learning for executable language-instructed plans.",
-              "Integrated conformal prediction into the training pipeline to improve reliability under uncertainty."
-            ],
-            impactLabel: "Results",
-            impact: [
-              "Reduced human intervention by 23%.",
-              "Increased autonomous execution by 21% while maintaining probabilistic coverage under in- and out-of-distribution settings."
-            ],
-            stackLabel: "Methods",
-            stack: ["VLMs", "LLMs", "Reinforcement Learning", "Conformal Prediction", "Robotics"]
           }
         }
       ]
     },
     {
-      id: "projects",
-      title: "Projects",
-      subtitle: "Things I built outside a single lab or internship.",
-      accent: "amber",
-      items: [
+      "id": "work",
+      "title": "Engineering & Teaching",
+      "subtitle": "AI infrastructure, hands-on engineering, and education.",
+      "accent": "green",
+      "items": [
         {
-          id: "careerflow",
-          title: "CareerFlow AI",
-          role: "Open-source product",
-          meta: "2026",
-          summary: "A grounded, local-first career workspace powered by agents and MCP tools.",
-          highlights: ["5-agent architecture", "MCP adapters", "Local-first"],
-          tags: ["Next.js", "TypeScript", "Agents", "MCP"],
-          detail: {
-            overview: "CareerFlow AI is a NotebookLM-style career workspace for resume and job-search workflows, designed around grounded user facts and opportunity data.",
-            built: [
+          "id": "zup",
+          "title": "Z-UP",
+          "role": "AI Engineering Intern",
+          "meta": "2025 & 2026",
+          "summary": "Distributed agent infrastructure, automated tool selection, and multi-agent task orchestration.",
+          "highlights": [
+            "10+ agent integrations",
+            "8,000+ MCP servers",
+            "20+ reusable skills"
+          ],
+          "tags": [
+            "A2A",
+            "MCP",
+            "Agents",
+            "Docker"
+          ],
+          "detail": {
+            "overview": "I contributed to a distributed Agent-to-Agent (A2A) platform designed to connect agents across frameworks, machines, and model backends.",
+            "built": [
+              "Integrated 10+ open-source agents using adapters and Agent Cards for discovery, and built reusable integration workflows.",
+              "Worked on an agent builder that selected tools from an index of 8,000+ MCP servers and 20+ skills, generated configurations, and packaged deployable agents with Docker.",
+              "Contributed to a planner that decomposed requests, selected agents for each step, and passed outputs through multi-step workflows.",
+              "Helped deliver an eight-lecture AI agents course reaching 100+ students."
+            ],
+            "impact": [
+              "Made agent integrations reusable across frameworks and deployment environments, reducing reliance on one-off integrations.",
+              "Supported the development of deployable multi-agent workflows and product demonstrations."
+            ],
+            "stack": [
+              "Python",
+              "Docker",
+              "A2A",
+              "MCP",
+              "Distributed Systems",
+              "LLMs"
+            ],
+            "note": "Internship periods: Jun–Aug 2025 and May–Aug 2026. Public, resume-level details only; proprietary architecture and source code are not disclosed.",
+            "links": [
+              {
+                "label": "Z-UP Market",
+                "href": "https://www.z-up.com/market"
+              }
+            ]
+          }
+        },
+        {
+          "id": "att",
+          "title": "AT&T",
+          "role": "AI Engineering Intern",
+          "meta": "Jun — Aug 2024",
+          "summary": "Scaling long-context Transformer inference through GPU parallelism, efficient attention, and memory optimization.",
+          "highlights": [
+            "10K → 150K tokens",
+            "4× inference speed",
+            "50% lower memory"
+          ],
+          "tags": [
+            "PyTorch",
+            "FlashAttention",
+            "GPU Systems"
+          ],
+          "detail": {
+            "overview": "I investigated Transformer attention and memory bottlenecks to extend practical context length and improve inference efficiency on GPU systems.",
+            "built": [
+              "Analyzed attention memory growth and model execution bottlenecks.",
+              "Applied tensor parallelism across four NVIDIA A100 GPUs, FlashAttention, and quantization to extend context support from 10K to 30K and then 150K tokens.",
+              "Generalized the optimization approach across LLaMA, Mistral, Qwen, GLM, and LLaVA model families."
+            ],
+            "impact": [
+              "Extended supported context length from 10K to 150K tokens.",
+              "Reported a 4× inference speed improvement and 50% reduction in memory usage in internship benchmarks."
+            ],
+            "stack": [
+              "PyTorch",
+              "CUDA",
+              "Tensor Parallelism",
+              "FlashAttention",
+              "Quantization"
+            ],
+            "note": "Figures refer to internship benchmarks, not universal performance across every model or hardware configuration. Proprietary details are omitted."
+          }
+        },
+        {
+          "id": "washu-racing",
+          "title": "WashU Racing",
+          "role": "Aerodynamics & Composites Engineer",
+          "meta": "Aug 2024 — Present",
+          "summary": "Formula SAE aerodynamics, CFD, wind-tunnel testing, and hands-on composite manufacturing.",
+          "highlights": [
+            "Rear-wing design",
+            "Endplate CFD",
+            "Wind-tunnel testing"
+          ],
+          "tags": [
+            "Formula SAE",
+            "CFD",
+            "Composites"
+          ],
+          "detail": {
+            "overview": "I work on the aerodynamic development and fabrication of WashU Racing’s Formula SAE car.",
+            "built": [
+              "Designed the rear-wing tension-wire system and performed CFD analysis on rear-wing endplate geometries.",
+              "Participated in wind-tunnel testing and addressed an undertray close-out issue during testing.",
+              "Fabricated carbon-fiber composite components including the undertray, wings, and nosecone."
+            ],
+            "impact": [
+              "Connected mechanical design and numerical analysis with physical fabrication and experimental testing.",
+              "Developed experience troubleshooting hardware under practical design and time constraints."
+            ],
+            "stack": [
+              "CFD",
+              "Mechanical Design",
+              "Wind-Tunnel Testing",
+              "Carbon-Fiber Composites",
+              "Formula SAE"
+            ]
+          }
+        },
+        {
+          "id": "cse247",
+          "title": "Data Structures & Algorithms",
+          "role": "WashU · Undergraduate Teaching Assistant",
+          "meta": "CSE 247",
+          "summary": "Supporting students in core computer science through office hours, projects, studios, and assessment.",
+          "highlights": [
+            "Office hours",
+            "Projects & studios",
+            "Exam grading"
+          ],
+          "tags": [
+            "Teaching",
+            "Algorithms",
+            "Data Structures"
+          ],
+          "detail": {
+            "overview": "As a teaching assistant for CSE 247: Data Structures and Algorithms, I support undergraduate students learning algorithmic reasoning and implementation.",
+            "built": [
+              "Help students during office hours and provide guidance on course projects and studio exercises.",
+              "Clarify data structures, algorithms, and implementation approaches.",
+              "Serve as an exam grader."
+            ],
+            "impact": [
+              "Help students work through technical problems and develop more independent problem-solving habits."
+            ],
+            "stack": [
+              "Data Structures",
+              "Algorithms",
+              "Teaching",
+              "Technical Communication"
+            ],
+            "builtLabel": "Responsibilities",
+            "impactLabel": "Focus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "subtitle": "Independent experiments, products, and robotics systems.",
+      "accent": "amber",
+      "items": [
+        {
+          "id": "careerflow",
+          "title": "CareerFlow AI",
+          "role": "Open-source product",
+          "meta": "2026",
+          "summary": "Local-first career workspace with grounded user and opportunity data, agent orchestration, and MCP tools.",
+          "highlights": [
+            "5-agent architecture",
+            "MCP adapters",
+            "Local-first"
+          ],
+          "tags": [
+            "Next.js",
+            "TypeScript",
+            "Agents",
+            "MCP"
+          ],
+          "detail": {
+            "overview": "CareerFlow AI brings resume, job-search, and outreach workflows into a grounded, local-first workspace.",
+            "built": [
               "Designed a five-agent architecture for orchestration, ingestion, job search, match optimization, and outreach.",
-              "Separated truth and opportunity corpora so user facts and job/company facts remain grounded in the right sources.",
+              "Separated user-fact and opportunity corpora to preserve grounding boundaries.",
               "Added MCP adapters for job search, resume export, and URL enrichment.",
-              "Kept Next.js as the execution host and system of record, with an optional CrewAI planning bridge."
+              "Used Next.js as the execution host and system of record, with an optional CrewAI planning bridge."
             ],
-            impact: [
-              "Turned a multi-agent prototype into a cleaner, local-first product architecture with clearer grounding boundaries."
+            "impact": [
+              "Organized a multi-agent prototype into a local-first product architecture with explicit source boundaries."
             ],
-            stack: ["Next.js", "TypeScript", "Tailwind", "MCP", "OpenAI-compatible APIs", "CrewAI"],
-            links: [
-              {label:"GitHub", href:"https://github.com/TobySun058/careerflow-ai"}
+            "stack": [
+              "Next.js",
+              "TypeScript",
+              "Tailwind",
+              "MCP",
+              "OpenAI-compatible APIs",
+              "CrewAI"
+            ],
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/TobySun058/careerflow-ai"
+              }
             ]
           }
         },
         {
-          id: "motion-planning",
-          title: "Robot Motion Planning",
-          role: "Robotics project",
-          meta: "2025",
-          summary: "Grid search, geometric and kinodynamic RRT, online replanning, and ROS 2 TurtleBot integration.",
-          highlights: ["Geometric + kinodynamic RRT", "Online replanning", "ROS 2 TurtleBot"],
-          tags: ["Python", "RRT", "ROS 2", "Robotics"],
-          detail: {
-            overview: "A motion-planning project that progresses from discrete graph search to continuous RRT, partially observed replanning, kinodynamic steering, and a ROS 2 TurtleBot planner node.",
-            built: [
-              "Implemented label-correcting grid search as a deterministic planning baseline.",
-              "Built geometric RRT with goal-biased sampling, edge collision checking, and disk-robot clearance.",
-              "Extended the planner to optimistic occupancy-grid replanning as new obstacles are sensed.",
-              "Implemented kinodynamic RRT over (x, y, theta) using differential-drive control rollouts.",
-              "Integrated RRT with ROS 2 odometry, occupancy maps, and waypoint publication for TurtleBot navigation."
+          "id": "motion-planning",
+          "title": "Robot Motion Planning",
+          "role": "Robotics project",
+          "meta": "2025",
+          "summary": "Graph search, geometric and kinodynamic RRT, online replanning, and ROS 2 integration.",
+          "highlights": [
+            "Geometric & kinodynamic RRT",
+            "Online replanning",
+            "ROS 2 TurtleBot"
+          ],
+          "tags": [
+            "Python",
+            "RRT",
+            "ROS 2"
+          ],
+          "detail": {
+            "overview": "A planning project progressing from discrete graph search to continuous planning and navigation with a ROS 2 TurtleBot planner node.",
+            "built": [
+              "Implemented label-correcting grid search and geometric RRT with goal-biased sampling, collision checking, and robot clearance.",
+              "Implemented occupancy-grid replanning as new obstacles are sensed.",
+              "Extended RRT to differential-drive kinodynamics and integrated ROS 2 odometry, occupancy maps, and waypoint publication."
             ],
-            impact: [
-              "The project connects planning algorithms to a full robotics stack and motivated my current work on nonlinear local steering for sampling-based planners."
+            "impact": [
+              "Connected planning algorithms to a robotics software stack spanning state feedback, mapping, and navigation."
             ],
-            stack: ["Python", "RRT", "Kinodynamic Planning", "ROS 2", "TurtleBot", "NumPy"],
-            links: [
-              {label:"GitHub", href:"https://github.com/TobySun058/robot-motion-planning"}
+            "stack": [
+              "Python",
+              "NumPy",
+              "RRT",
+              "Kinodynamic Planning",
+              "ROS 2",
+              "TurtleBot"
+            ],
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/TobySun058/robot-motion-planning"
+              }
             ]
           }
         },
         {
-          id: "crazyflie",
-          title: "Crazyflie Flight Control",
-          role: "Control systems project",
-          meta: "2026",
-          summary: "Quadrotor modeling, LQR/LQR-PI control, motor mixing, state estimation, and hardware validation.",
-          highlights: ["12-state dynamics", "LQR / LQR-PI", "Simulation + hardware"],
-          tags: ["MATLAB", "Simulink", "LQR", "Robotics"],
-          detail: {
-            overview: "A Crazyflie 2 control project spanning dynamics modeling, channel-level controller design, actuator mixing, state estimation, simulation, robustness analysis, and early hardware validation.",
-            built: [
-              "Modeled the quadrotor dynamics and designed altitude, forward, lateral, and yaw controllers.",
-              "Used LQR/LQR-PI design and frequency-domain analysis to study performance and robustness.",
-              "Mapped desired thrust and body moments into motor PWM commands through a mixer.",
-              "Implemented state-estimation and Kalman-filtering experiments and higher-level path-following simulations."
+          "id": "crazyflie",
+          "title": "Crazyflie Flight Control",
+          "role": "Control systems project",
+          "meta": "2026",
+          "summary": "Quadrotor dynamics, LQR/LQR-PI control, state estimation, and early hardware validation.",
+          "highlights": [
+            "12-state model",
+            "LQR / LQR-PI",
+            "Simulation & hardware"
+          ],
+          "tags": [
+            "MATLAB",
+            "Simulink",
+            "Control"
+          ],
+          "detail": {
+            "overview": "A Crazyflie 2 control project exploring the gap between controller design in simulation and physical flight behavior.",
+            "built": [
+              "Modeled quadrotor dynamics and designed altitude, forward, lateral, and yaw controllers.",
+              "Used LQR/LQR-PI and frequency-domain analysis to evaluate performance and robustness.",
+              "Mapped thrust and body moments into motor PWM commands and implemented state-estimation and Kalman-filtering experiments."
             ],
-            impact: [
-              "Simulation achieved stable altitude tracking; hardware tests exposed controller aggressiveness, coordinate/sign conventions, integral accumulation, and simulation-to-reality issues that informed retuning."
+            "impact": [
+              "Achieved stable simulated altitude tracking; early hardware tests revealed sign-convention, integral accumulation, and controller-aggressiveness issues that informed retuning."
             ],
-            stack: ["MATLAB", "Simulink", "LQR", "State Estimation", "Control Systems", "Crazyflie"],
-            links: [
-              {label:"GitHub", href:"https://github.com/TobySun058/crazyflie-flight-control"}
+            "stack": [
+              "MATLAB",
+              "Simulink",
+              "LQR",
+              "State Estimation",
+              "Kalman Filtering",
+              "Crazyflie"
+            ],
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/TobySun058/crazyflie-flight-control"
+              }
             ]
           }
         },
         {
-          id: "vlmevolve",
-          title: "Evolving VLM Inference",
-          role: "Independent research project",
-          meta: "2026",
-          summary: "Program search over prompts, parsing, and decoding for Qwen3-VL with frozen weights.",
-          highlights: ["38.3% → 64.1% accuracy", "8.00s → 3.18s/query", "128 CharXiv queries"],
-          tags: ["Qwen3-VL", "Inference", "Evaluation"],
-          detail: {
-            overview: "I built an AlphaEvolve-inspired system that evolves VLM inference programs while keeping model weights frozen.",
-            built: [
-              "Evolved prompts, answer parsing, and generation settings on 128 CharXiv queries.",
-              "Automatically evaluated candidate programs for both accuracy and runtime."
+          "id": "vlmevolve",
+          "title": "Evolving VLM Inference",
+          "role": "Independent research project",
+          "meta": "Jul 2026",
+          "summary": "Program search over prompts, parsing, and decoding settings with frozen Qwen3-VL weights.",
+          "highlights": [
+            "38.3% → 64.1% accuracy",
+            "8.00 → 3.18 s/query",
+            "128 CharXiv queries"
+          ],
+          "tags": [
+            "VLM",
+            "Inference",
+            "Evaluation"
+          ],
+          "detail": {
+            "overview": "An AlphaEvolve-inspired system for searching over vision-language model inference programs rather than updating model weights.",
+            "built": [
+              "Designed candidate programs combining prompts, answer parsing, and generation settings.",
+              "Automated candidate evaluation on 128 CharXiv queries using accuracy and runtime."
             ],
-            impact: [
-              "Improved Qwen3-VL-2B-Instruct accuracy from 38.28% to 64.06%.",
-              "Reduced average inference time from 8.00s to 3.18s per query."
+            "impact": [
+              "Within this evaluation, Qwen3-VL-2B-Instruct accuracy improved from 38.28% to 64.06%.",
+              "Average inference time decreased from 8.00 to 3.18 seconds per query."
             ],
-            stack: ["Python", "Qwen3-VL", "Evaluation", "Inference-time Optimization"]
+            "stack": [
+              "Python",
+              "Qwen3-VL",
+              "Program Search",
+              "Inference-time Optimization"
+            ],
+            "note": "Results refer to the evaluated query set; independent generalization is not established.",
+            "comparison": {
+              "title": "Accuracy on evaluated CharXiv queries",
+              "unit": "accuracy (%)",
+              "max": 100,
+              "rows": [
+                [
+                  "Evolved program",
+                  64.06
+                ],
+                [
+                  "Initial program",
+                  38.28
+                ]
+              ]
+            }
           }
         },
         {
-          id: "openrsi",
-          title: "OpenRSI × MLEvolve",
-          role: "Model integration experiment",
-          meta: "2026",
-          summary: "Integrating a Frontis/OpenRSI model backend into MLEvolve with structured-output fallbacks and compatibility tests.",
-          highlights: ["Frontis model profile", "Structured-output fallback", "Cross-platform tests"],
-          tags: ["Python", "LLMs", "Inference"],
-          detail: {
-            overview: "An integration experiment built on the open-source MLEvolve framework to test whether a Frontis/OpenRSI model can act as a backend through an OpenAI-compatible interface.",
-            built: [
-              "Added Frontis-specific model-profile behavior and an OpenAI-compatible backend path.",
+          "id": "openrsi",
+          "title": "OpenRSI × MLEvolve",
+          "role": "Model integration experiment",
+          "meta": "2026",
+          "summary": "Integrating a Frontis/OpenRSI model backend into an existing open-source model-evolution framework.",
+          "highlights": [
+            "Backend integration",
+            "JSON fallback",
+            "Compatibility tests"
+          ],
+          "tags": [
+            "Python",
+            "LLMs",
+            "Structured Outputs"
+          ],
+          "detail": {
+            "overview": "An integration experiment on the upstream MLEvolve framework testing a Frontis/OpenRSI backend through an OpenAI-compatible interface.",
+            "built": [
+              "Added a Frontis-specific model profile and OpenAI-compatible backend path.",
               "Implemented prompt-based JSON fallback and defensive structured-response extraction.",
-              "Guarded platform-specific CPU-affinity behavior for broader runtime compatibility.",
-              "Built endpoint, smoke-test, and native mini-loop scripts to isolate backend issues before full MLEvolve runs."
+              "Guarded platform-specific CPU-affinity behavior and built endpoint, smoke-test, and mini-loop scripts."
             ],
-            impact: [
-              "Established a working integration path while keeping the contribution boundary explicit: the underlying MLEvolve system remains upstream open-source work."
+            "impact": [
+              "Established a working integration path while isolating backend issues from full MLEvolve runs."
             ],
-            stack: ["Python", "MLEvolve", "OpenAI-compatible APIs", "LLM Inference", "Structured Outputs"],
-            links: [
-              {label:"GitHub", href:"https://github.com/TobySun058/OpenRSI_MLEvolve"}
+            "stack": [
+              "Python",
+              "MLEvolve",
+              "OpenAI-compatible APIs",
+              "Structured Outputs"
+            ],
+            "note": "The underlying MLEvolve framework is upstream open-source work; my contribution is the backend integration and compatibility testing.",
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/TobySun058/OpenRSI_MLEvolve"
+              }
             ]
           }
         }
@@ -833,6 +1110,7 @@ window.PORTFOLIO_DATA = {
   const modalBody = modal.querySelector(".modal-body");
   const closeBtn = modal.querySelector(".modal-close");
   let lastTrigger = null;
+  modal.inert = true;
   let suppressHashHandler = false;
 
   const icon = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>`;
@@ -888,6 +1166,11 @@ window.PORTFOLIO_DATA = {
       </figure>`;
   }
 
+  function comparisonVisual(c) {
+    if (!c || !c.rows?.length) return "";
+    return `<figure class="comparison"><figcaption>${c.title}<small>${c.unit}</small></figcaption>${c.rows.map(([label,value])=>`<div class="comparison-row"><span>${label}</span><strong>${value}</strong><div class="comparison-track"><div style="width:${Math.max(0,Math.min(100,100*value/c.max))}%"></div></div></div>`).join("")}</figure>`;
+  }
+
   function openDetail(categoryId, itemId, { updateHash = true } = {}) {
     const entry = findEntry(categoryId, itemId);
     if (!entry) return;
@@ -901,6 +1184,7 @@ window.PORTFOLIO_DATA = {
 
       ${item.highlights?.length ? `<div class="detail-proof">${item.highlights.map(x=>`<span>${x}</span>`).join("")}</div>` : ""}
       ${detailVisual(d)}
+      ${comparisonVisual(d.comparison)}
 
       <section class="detail-section">
         <h3>Overview</h3>
@@ -931,7 +1215,9 @@ window.PORTFOLIO_DATA = {
     `;
 
     modal.dataset.accent = category.accent;
+    modal.inert = false;
     modal.classList.add("open");
+    modal.querySelector(".modal-panel").scrollTop = 0;
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
     closeBtn.focus({ preventScroll:true });
@@ -946,6 +1232,7 @@ window.PORTFOLIO_DATA = {
   function closeModal({ updateHash = true } = {}) {
     if (!modal.classList.contains("open")) return;
     modal.classList.remove("open");
+    modal.inert = true;
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
 
@@ -956,6 +1243,7 @@ window.PORTFOLIO_DATA = {
     }
 
     if (lastTrigger) lastTrigger.focus({ preventScroll:true });
+    else document.querySelector(".brand").focus({ preventScroll:true });
   }
 
   function openFromHash() {
@@ -1017,6 +1305,7 @@ window.PORTFOLIO_DATA = {
     targetMark.setAttribute("transform","translate("+tx+" "+ty+")");
     trail.setAttribute("points",points(history));
     targetTrail.setAttribute("points",points(targets));
+    document.getElementById("lab-readout").textContent="UNICYCLE / ERROR: "+Math.hypot(tx-x,ty-y).toFixed(1)+" px";
   }
   function tick(t){
     const dt=last?Math.min((t-last)/1000,.04):.016;last=t;
