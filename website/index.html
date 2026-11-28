@@ -434,6 +434,38 @@ body{background-image:radial-gradient(#dce4e7 0.7px,transparent 0.7px);backgroun
 .detail-section p,.detail-section li{font-size:14px;line-height:1.65}
 .item-card:hover{background:#f2f6fa}
 .item-card:focus-visible{outline-color:#315ab3}
+
+/* Integrated research hero */
+body{background-image:none;background-color:#f4f6f7}
+.hero-v3{position:relative;display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:32px;align-items:center;padding:38px 38px 32px;margin-top:22px;border:1px solid #1f354a;border-radius:12px;background:radial-gradient(ellipse at 92% 20%,#243c52 0%,#142637 42%,#101e2d 80%);color:#f5f9fc;overflow:hidden}
+.hero-v3 .hero-copy{min-width:0;position:relative;z-index:1}
+.hero-v3 .eyebrow{color:#91d4ca;font-size:10px;line-height:1.5;letter-spacing:.095em}
+.hero-v3 h1{font-size:clamp(34px,4.1vw,58px);font-weight:740;line-height:1.035;letter-spacing:-.055em;margin:13px 0 19px}
+.hero-v3 h1 em{font-style:normal;color:#a0efda}
+.hero-v3 .hero-summary{font-size:14px;color:#b8c8d5;line-height:1.7}
+.hero-v3 .hero-profile{border:0;border-top:1px solid #40576a;margin-top:24px;padding:16px 0 0;max-width:none}
+.hero-v3 .profile-school{color:#e5edf4;font-size:13px}
+.hero-v3 .profile-degree,.hero-v3 .profile-meta{color:#b2c3d1;font-size:11px;line-height:1.6}
+.hero-v3 .hero-actions{gap:14px;margin-top:19px;font-size:12px}
+.hero-v3 .section-link{color:#c9dce9;border-bottom:1px solid #537487}
+.hero-v3 .section-link:first-child{color:#a0efda;border-color:#80b8aa}
+.hero-v3 .section-link:focus-visible,.planning-head button:focus-visible,#planning-svg:focus-visible{outline:2px solid #a0efda;outline-offset:3px}
+.planning-field{min-width:0;margin:0;position:relative}
+.planning-head,.planning-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 10px/1.5 "SFMono-Regular",Consolas,monospace;color:#a4bed1;letter-spacing:.025em}
+.planning-head{margin:0 3px 5px}
+.planning-head i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a0efda;margin-right:6px}
+.planning-head button{background:transparent;border:0;color:#c7deec;font:inherit;cursor:pointer;padding:5px 0}
+.planning-head button:hover{text-decoration:underline}
+#planning-svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y;outline-offset:1px;border-radius:3px}
+#planner-goal.blocked circle,#planner-goal.blocked path{stroke:#f5af89}
+#planner-goal.blocked text{fill:#f5af89}
+.planning-foot{padding:8px 3px 3px;color:#9cccbc;flex-wrap:wrap}
+.planning-field figcaption{font-size:10px;line-height:1.5;color:#9bb2c5;margin:4px 3px 0}
+#planner-tree.reveal .tree-branch{animation:tree-appear .65s ease both}
+@keyframes tree-appear{from{opacity:0}to{opacity:.65}}
+@media(max-width:930px){.hero-v3{grid-template-columns:minmax(0,1fr);padding:32px;gap:27px}.hero-v3 h1{font-size:clamp(40px,7vw,58px);max-width:650px}.hero-v3 .hero-summary{max-width:640px}.planning-field{max-width:660px;width:100%;margin:0 auto}.hero-v3 .hero-profile{margin-top:19px}}
+@media(max-width:620px){.hero-v3{padding:23px 16px 19px;margin-top:12px;gap:23px;border-radius:9px}.hero-v3 h1{font-size:clamp(32px,9vw,44px)}.hero-v3 .hero-summary{font-size:14px}.planning-head,.planning-foot{font-size:9px;gap:5px}.hero-v3 .hero-actions{gap:12px}}
+@media(prefers-reduced-motion:reduce){#planner-tree.reveal .tree-branch{animation:none!important}}
 </style>
 </head>
 <body>
@@ -449,33 +481,41 @@ body{background-image:radial-gradient(#dce4e7 0.7px,transparent 0.7px);backgroun
 </header>
 
 <main class="shell">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow">AI systems / robot learning / nonlinear control</p>
-      <h1 id="hero-title">Building AI systems that can learn, plan, and act.</h1>
-      <p class="hero-summary">I develop nonlinear control and motion-planning algorithms, investigate how learned world models represent physical dynamics, and build efficient infrastructure for AI systems. I’m interested in connecting learning, planning, and control to make autonomous systems more reliable.</p>
-      <div class="hero-actions"><a class="section-link" href="#research">Research</a><a class="section-link" href="#work">Engineering</a><a class="section-link" href="#projects">Projects</a><a class="section-link" href="#beyond">Beyond the lab</a></div>
-    </div>
+  <section class="hero hero-v3" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">AI systems / robot learning / nonlinear control</p>
+    <h1 id="hero-title">Building AI systems that can <em>learn, plan, and act.</em></h1>
+    <p class="hero-summary">I develop nonlinear control and motion-planning algorithms, investigate how learned world models represent physical dynamics, and build efficient infrastructure for AI systems. I’m interested in connecting learning, planning, and control to make autonomous systems more reliable.</p>
     <div class="hero-profile" aria-label="Education">
       <div class="profile-school">Washington University in St. Louis</div>
       <div class="profile-degree">Systems Science &amp; Engineering + Applied Mathematics</div>
-      <div class="profile-meta">CS minor · GPA 3.99/4.00 · Expected May 2027</div>
-      <div class="lab" aria-label="Interactive illustrative motion-control demo">
-        <div class="lab-top"><span>01 / TRAJECTORY SANDBOX</span><button type="button" class="lab-reset" id="lab-reset">Reset</button></div>
-        <svg id="trajectory-lab" viewBox="0 0 340 156" role="img" aria-label="Illustrative unicycle tracking sandbox. Move your pointer inside or use arrow keys to set a target." tabindex="0">
-          <defs><pattern id="lab-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ccdce3" stroke-width=".7"/></pattern></defs>
-          <rect width="340" height="156" fill="url(#lab-grid)" stroke="none"/>
-          <path d="M12 137H328 M22 146V10" stroke="#8da5b3" stroke-dasharray="3 4" opacity=".65"/>
-          <polyline id="target-trail" points="100,104 160,88 224,51 280,42" stroke="#7596b7" fill="none" stroke-dasharray="3 4" opacity=".8"/>
-          <polyline id="robot-trail" points="42,126 66,123 84,115 100,104" stroke="#315ab3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <g id="target-point" transform="translate(280 42)"><circle r="6" fill="#fff" stroke="#315ab3"/><path d="M-9 0H9M0-9V9" stroke="#315ab3"/></g>
-          <g id="robot-point" transform="translate(100 104) rotate(-25)"><path d="M10 0L-7 -6L-5 0L-7 6Z" fill="#256c58" stroke="#fff"/></g>
-        </svg>
-        <p class="lab-caption">Move your pointer inside the grid, tap a target, or use arrow keys. A simulated robot tracks your target with bounded linear and angular velocity. Illustrative demo, not a research benchmark.</p>
-        <div class="lab-readout" id="lab-readout">MODEL: UNICYCLE</div>
-      </div>
+      <div class="profile-meta">CS minor · Expected May 2027</div>
     </div>
-  </section>
+    <div class="hero-actions"><a class="section-link" href="#research">Research ↘</a><a class="section-link" href="#work">Engineering</a><a class="section-link" href="#projects">Projects</a><a class="section-link" href="#beyond">Beyond the lab</a></div>
+  </div>
+  <figure class="planning-field" aria-labelledby="planning-title">
+    <div class="planning-head"><span id="planning-title"><i aria-hidden="true"></i> CONFIGURATION SPACE / 01</span><button id="planning-reset" type="button">Reset goal ↺</button></div>
+    <svg id="planning-svg" viewBox="0 0 640 460" role="group" aria-label="Interactive geometric RRT planner. Move your mouse, tap, or use arrow keys to change the goal." tabindex="0">
+      <defs>
+        <pattern id="grid-minor" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#47647c" stroke-width=".45" opacity=".55"/></pattern>
+        <pattern id="grid-major" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#527086" stroke-width=".75" opacity=".6"/></pattern>
+        <pattern id="obstacle-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#5a7187" stroke-width="1.2" opacity=".5"/></pattern>
+        <radialGradient id="field-glow"><stop offset="0%" stop-color="#25455c"/><stop offset="100%" stop-color="#101e2d"/></radialGradient>
+      </defs>
+      <rect width="640" height="460" fill="url(#field-glow)" stroke="none"/>
+      <rect x="20" y="20" width="600" height="420" fill="url(#grid-minor)" stroke="#466078" stroke-width=".7"/>
+      <rect x="20" y="20" width="600" height="420" fill="url(#grid-major)" stroke="none"/>
+      <g id="planner-tree" aria-hidden="true"></g>
+      <g id="planner-obstacles" aria-hidden="true"></g>
+      <g aria-hidden="true"><path id="route-shadow" fill="none" stroke="#86f4d8" stroke-width="9" opacity=".12" stroke-linecap="round" stroke-linejoin="round"/><path id="route-line" fill="none" stroke="#99f8dc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="translate(64 380)" aria-hidden="true"><circle r="9" fill="#102436" stroke="#c9e8f7" stroke-width="1.3"/><circle r="3.5" fill="#d9f1fb" stroke="none"/><text x="13" y="4" fill="#c9e8f7" stroke="none" font-size="10" font-family="monospace">START</text></g>
+      <g id="planner-goal" transform="translate(565 73)" aria-hidden="true"><circle r="15" fill="none" stroke="#9bf8db" stroke-width="1" opacity=".6"/><circle r="7" fill="#112738" stroke="#9bf8db" stroke-width="1.5"/><path d="M-21 0h8m26 0h8M0-21v8m0 26v8" stroke="#9bf8db" stroke-width="1"/><text id="goal-label" x="-22" y="-22" text-anchor="end" fill="#b3fbe5" stroke="none" font-size="10" font-family="monospace">GOAL</text></g>
+      <g stroke="none" fill="#8ca6bc" font-family="monospace" font-size="9" aria-hidden="true"><text x="20" y="453">0</text><text x="310" y="453">x</text><text x="598" y="453">600</text><text x="7" y="29">y</text></g>
+    </svg>
+    <div class="planning-foot"><span id="planning-status">Sampling free space…</span><span>Move cursor / tap / arrow keys</span></div>
+    <figcaption>Geometric RRT · interactive illustration, not a research benchmark.</figcaption>
+  </figure>
+</section>
 
   <section class="board" id="board" aria-label="Portfolio sections"></section>
   <section class="beyond" id="beyond" aria-labelledby="beyond-title">
@@ -1285,59 +1325,41 @@ window.PORTFOLIO_DATA = {
 
 </script>
 <script>
+function createPlanner(){
+  const start={x:64,y:380},initial={x:565,y:73},obstacles=[{x:145,y:75,w:94,h:213},{x:315,y:244,w:123,h:133},{x:428,y:63,w:78,h:116}],c=8;
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const free=p=>p.x>=28&&p.x<=612&&p.y>=28&&p.y<=432&&!obstacles.some(o=>p.x>=o.x-c&&p.x<=o.x+o.w+c&&p.y>=o.y-c&&p.y<=o.y+o.h+c);
+  function hits(a,b,o){let lo=0,hi=1;for(const [v,d,min,max] of [[a.x,b.x-a.x,o.x-c,o.x+o.w+c],[a.y,b.y-a.y,o.y-c,o.y+o.h+c]]){if(Math.abs(d)<1e-9){if(v<min||v>max)return false;continue;}let t0=(min-v)/d,t1=(max-v)/d;if(t0>t1)[t0,t1]=[t1,t0];lo=Math.max(lo,t0);hi=Math.min(hi,t1);if(lo>hi)return false;}return true;}
+  const clear=(a,b)=>free(a)&&free(b)&&!obstacles.some(o=>hits(a,b,o));
+  let seed=20391;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+  const nodes=[{...start,parent:-1,cost:0}];
+  for(let attempt=0;attempt<2600&&nodes.length<460;attempt++){
+    const sample={x:28+random()*584,y:28+random()*404};if(!free(sample))continue;
+    let best=0,min=Infinity;for(let i=0;i<nodes.length;i++){const d=distance(nodes[i],sample);if(d<min){min=d;best=i;}}
+    if(min<3.5)continue;const base=nodes[best],step=Math.min(24,min)/min,p={x:base.x+(sample.x-base.x)*step,y:base.y+(sample.y-base.y)*step};
+    if(clear(base,p))nodes.push({...p,parent:best,cost:base.cost+distance(base,p)});
+  }
+  function route(goal){if(!free(goal))return null;let best=-1,min=Infinity;
+    for(let i=0;i<nodes.length;i++){const n=nodes[i],cost=n.cost+distance(n,goal);if(cost<min&&clear(n,goal)){min=cost;best=i;}}
+    if(best<0)return null;const path=[goal];for(let i=best;i>=0;i=nodes[i].parent)path.push(nodes[i]);return {path:path.reverse(),length:min};}
+  return {initial,obstacles,clearance:c,nodes,free,clear,route};
+}
 (() => {
-  const svg = document.getElementById("trajectory-lab");
-  const robot = document.getElementById("robot-point");
-  const targetMark = document.getElementById("target-point");
-  const trail = document.getElementById("robot-trail");
-  const targetTrail = document.getElementById("target-trail");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let x=100,y=104,theta=-25*Math.PI/180,tx=280,ty=42,frame=0,last=0;
-  let history=[[42,126],[66,123],[84,115],[100,104]], targets=[[100,104],[160,88],[224,51],[280,42]];
-  const clamp=(a,min,max)=>Math.min(max,Math.max(min,a));
-  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-  const points=a=>a.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");
-  function draw(){
-    robot.setAttribute("transform","translate("+x+" "+y+") rotate("+(theta*180/Math.PI)+")");
-    targetMark.setAttribute("transform","translate("+tx+" "+ty+")");
-    trail.setAttribute("points",points(history));
-    targetTrail.setAttribute("points",points(targets));
-    document.getElementById("lab-readout").textContent="UNICYCLE / ERROR: "+Math.hypot(tx-x,ty-y).toFixed(1)+" px";
-  }
-  function tick(t){
-    const dt=last?Math.min((t-last)/1000,.04):.016;last=t;
-    const distance=Math.hypot(tx-x,ty-y);
-    if(distance<2 || reduced.matches){frame=0;last=0;return;}
-    const error=wrap(Math.atan2(ty-y,tx-x)-theta);
-    theta=wrap(theta+clamp(5*error,-4,4)*dt);
-    const v=Math.min(95,2.5*distance)*Math.max(0,Math.cos(error));
-    x=clamp(x+v*Math.cos(theta)*dt,12,328); y=clamp(y+v*Math.sin(theta)*dt,12,144);
-    if(Math.hypot(x-history.at(-1)[0],y-history.at(-1)[1])>1.5){history.push([x,y]);if(history.length>75)history.shift();}
-    draw();frame=requestAnimationFrame(tick);
-  }
-  function setTarget(a,b){
-    tx=clamp(a,12,328);ty=clamp(b,12,144);
-    if(Math.hypot(tx-targets.at(-1)[0],ty-targets.at(-1)[1])>4){targets.push([tx,ty]);if(targets.length>40)targets.shift();}
-    draw();
-    if(!frame&&!reduced.matches){last=0;frame=requestAnimationFrame(tick);}
-  }
-  function pointer(e){
-    if(e.type==="pointermove"&&e.pointerType!=="mouse")return;
-    const rect=svg.getBoundingClientRect();
-    if(rect.width&&rect.height)setTarget((e.clientX-rect.left)*340/rect.width,(e.clientY-rect.top)*156/rect.height);
-  }
-  svg.addEventListener("pointermove",pointer,{passive:true});
-  svg.addEventListener("pointerdown",pointer,{passive:true});
-  svg.addEventListener("keydown",e=>{
-    const dirs={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]};
-    if(!dirs[e.key])return;e.preventDefault();setTarget(tx+dirs[e.key][0],ty+dirs[e.key][1]);
-  });
-  document.getElementById("lab-reset").addEventListener("click",()=>{
-    if(frame)cancelAnimationFrame(frame);frame=0;last=0;
-    x=100;y=104;theta=-25*Math.PI/180;tx=280;ty=42;
-    history=[[42,126],[66,123],[84,115],[100,104]];targets=[[100,104],[160,88],[224,51],[280,42]];draw();
-  });
-  draw();
+  const $=id=>document.getElementById(id),svg=$("planning-svg"),tree=$("planner-tree"),obstacles=$("planner-obstacles"),shadow=$("route-shadow"),line=$("route-line"),mark=$("planner-goal"),label=$("goal-label"),status=$("planning-status");
+  const planner=createPlanner(),fmt=n=>n.toFixed(1),ns="http://www.w3.org/2000/svg";
+  function elem(name,attrs){const el=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el;}
+  for(const o of planner.obstacles){const c=planner.clearance;obstacles.append(elem("rect",{x:o.x-c,y:o.y-c,width:o.w+2*c,height:o.h+2*c,fill:"none",stroke:"#7390a6","stroke-width":".8","stroke-dasharray":"3 5",opacity:".75"}));obstacles.append(elem("rect",{x:o.x,y:o.y,width:o.w,height:o.h,fill:"#23384b",stroke:"#8ca5b9","stroke-width":"1.2"}));obstacles.append(elem("rect",{x:o.x,y:o.y,width:o.w,height:o.h,fill:"url(#obstacle-hatch)",stroke:"none"}));}
+  const edges=planner.nodes.slice(1).map(n=>{const p=planner.nodes[n.parent];return "M"+fmt(p.x)+" "+fmt(p.y)+"L"+fmt(n.x)+" "+fmt(n.y);});
+  for(let i=0;i<edges.length;i+=58){const g=elem("path",{d:edges.slice(i,i+58).join(" "),fill:"none",stroke:"#6d9dbf","stroke-width":".8",opacity:".65",class:"tree-branch"});g.style.animationDelay=(i/58*55)+"ms";tree.append(g);}
+  tree.append(elem("path",{d:planner.nodes.slice(1).map(n=>"M"+fmt(n.x)+" "+fmt(n.y)+"h.01").join(" "),fill:"none",stroke:"#a0c2d8","stroke-width":"2","stroke-linecap":"round",opacity:".54"}));
+  let goal={...planner.initial},frame=0,pending=null;
+  function render(p){goal=p;const route=planner.route(p);mark.setAttribute("transform","translate("+fmt(p.x)+" "+fmt(p.y)+")");mark.classList.toggle("blocked",!route);label.setAttribute("x",p.x<100?"23":"-22");label.setAttribute("text-anchor",p.x<100?"start":"end");label.setAttribute("y",p.y<55?"28":"-22");label.textContent=route?"GOAL":"BLOCKED";const d=route?route.path.map((n,i)=>(i?"L":"M")+fmt(n.x)+" "+fmt(n.y)).join(" "):"";line.setAttribute("d",d);shadow.setAttribute("d",d);status.textContent=route?planner.nodes.length+" nodes / route "+route.length.toFixed(0)+" u":"Goal blocked / choose free space";}
+  function target(x,y){pending={x:Math.max(29,Math.min(611,x)),y:Math.max(29,Math.min(431,y))};if(!frame)frame=requestAnimationFrame(()=>{frame=0;render(pending);});}
+  function pointer(e){if(e.type==="pointermove"&&e.pointerType!=="mouse")return;const m=svg.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());target(p.x,p.y);}
+  svg.addEventListener("pointermove",pointer,{passive:true});svg.addEventListener("pointerdown",pointer,{passive:true});
+  svg.addEventListener("keydown",e=>{const dirs={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]};if(!dirs[e.key])return;e.preventDefault();const [x,y]=dirs[e.key],p=pending||goal;target(p.x+x,p.y+y);});
+  $("planning-reset").addEventListener("click",()=>{if(frame)cancelAnimationFrame(frame);frame=0;pending=null;render({...planner.initial});});
+  render(goal);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){const ob=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){tree.classList.add("reveal");ob.disconnect();}},{threshold:.15});ob.observe(svg);}
 })();
 </script>
 </body>
