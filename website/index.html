@@ -487,6 +487,26 @@ body{background-image:none;background-color:#f4f6f7}
 @media(max-width:930px){.interest-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.interest-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 9px}.interest-tile{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.interest-drawing,.interest-art{transition:none!important}.interest-tile:hover .interest-drawing{transform:none}}
+
+/* Responsive illustrated interests. The original SVGs remain as fallbacks until the image is available. */
+.interest-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.illustration-credit{display:none;font-size:10px;color:var(--muted)}
+.interests-v3.has-artwork .illustration-credit{display:block}
+.interests-v3 .interest-gallery{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.interests-v3 .interest-tile{grid-column:span 3;position:relative;overflow:hidden;border-radius:9px;isolation:isolate;gap:0;text-align:left}
+.interests-v3 .interest-tile:nth-child(-n+3){grid-column:span 4}
+.interests-v3 .interest-art{position:relative;aspect-ratio:16/9;border-radius:9px}
+.interests-v3 .interest-art svg{width:100%;height:100%}
+.interest-photo{position:absolute;inset:0;opacity:0;background-image:url("./interests.webp");background-position:var(--sprite-x) var(--sprite-y);background-size:300% 300%;background-repeat:no-repeat;transition:transform .35s ease}
+.interests-v3.has-artwork .interest-photo{opacity:1}
+.interests-v3.has-artwork .interest-art svg{visibility:hidden}
+.interests-v3.has-artwork .interest-art{border:0}
+.interests-v3.has-artwork .interest-tile::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(9,18,28,.8));pointer-events:none}
+.interests-v3 .interest-tile>span{padding:8px 2px 1px}
+.interests-v3.has-artwork .interest-tile>span{position:absolute;bottom:0;left:0;right:0;z-index:1;padding:12px 13px;color:#fff;font-size:clamp(13px,1.6vw,19px);font-weight:700;text-shadow:0 1px 6px #101e2d}
+@media(hover:hover){.interests-v3.has-artwork .interest-tile:hover .interest-photo{transform:scale(1.055)}}
+@media(max-width:720px){.interests-v3 .interest-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.interests-v3 .interest-tile,.interests-v3 .interest-tile:nth-child(-n+3){grid-column:span 1}}
+@media(prefers-reduced-motion:reduce){.interest-photo{transition:none}.interests-v3.has-artwork .interest-tile:hover .interest-photo{transform:none}}
 </style>
 </head>
 <body>
@@ -539,18 +559,18 @@ body{background-image:none;background-color:#f4f6f7}
 </section>
 
   <section class="board" id="board" aria-label="Portfolio sections"></section>
-  <section class="beyond interests-v2" id="beyond" aria-labelledby="beyond-title">
-    <h2 id="beyond-title">Personal Interests</h2>
-    <ul class="interest-gallery">
-      <li class="interest-tile pitch"><div class="interest-art"><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><circle cx="60" cy="43" r="26"/><path d="M60 31 72 40 68 54H52L48 40Z" fill="currentColor" opacity=".24"/><path d="M60 31V17M72 40l15-6M68 54l9 12M52 54l-9 12M48 40l-14-6"/><path d="m55 18-9 8-12 8m52 0-12-8-9-8M43 66l17 3 17-3"/></g></svg></div><span>Soccer</span></li>
-      <li class="interest-tile court"><div class="interest-art"><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><circle cx="60" cy="43" r="26"/><path d="M34 43H86M60 17V69M42 24c20 12 20 26 0 38M78 24c-20 12-20 26 0 38"/></g></svg></div><span>Basketball</span></li>
-      <li class="interest-tile fairway"><div class="interest-art"><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><path d="M62 57V13l26 10-26 10"/><ellipse cx="60" cy="64" rx="31" ry="7" stroke-dasharray="3 4"/><ellipse cx="62" cy="60" rx="7" ry="2.5" fill="currentColor" opacity=".3"/><circle cx="36" cy="54" r="5"/><path d="M34 53h.1m4 2h.1"/></g></svg></div><span>Golf</span></li>
-      <li class="interest-tile keys"><div class="interest-art"><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><rect x="23" y="22" width="74" height="43" rx="3"/><path d="M33.5 23v42M44 23v42M54.5 23v42M65 23v42M75.5 23v42M86 23v42"/><path d="M30 23h7v24h-7zM40.5 23h7v24h-7zM61.5 23h7v24h-7zM72 23h7v24h-7zM82.5 23h7v24h-7z" fill="currentColor" stroke="none"/></g></svg></div><span>Piano</span></li>
-      <li class="interest-tile track"><div class="interest-art"><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><path d="M31 50c-11-12-4-29 10-32 12-2 19 8 30 5 13-5 25 1 25 12 0 8-12 10-17 16-6 7 0 16-10 20-10 4-12-11-22-10-7 1-11-4-16-11Z" stroke-width="8" opacity=".19"/><path d="M31 50c-11-12-4-29 10-32 12-2 19 8 30 5 13-5 25 1 25 12 0 8-12 10-17 16-6 7 0 16-10 20-10 4-12-11-22-10-7 1-11-4-16-11Z" stroke-dasharray="3 3"/><path d="m35 20 5 12m-9-8 4 10" stroke-width="2.5"/><path d="m85 34 8-3-4 8Z" fill="currentColor"/></g></svg></div><span>Racing</span></li>
-      <li class="interest-tile table"><div class="interest-art"><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><rect x="25" y="18" width="70" height="50" rx="4"/><rect x="30" y="23" width="60" height="40" rx="2" opacity=".45"/><g fill="currentColor" stroke="none"><circle cx="30" cy="23" r="3"/><circle cx="90" cy="23" r="3"/><circle cx="30" cy="63" r="3"/><circle cx="90" cy="63" r="3"/><circle cx="60" cy="23" r="3"/><circle cx="60" cy="63" r="3"/><circle cx="75" cy="43" r="3.4"/><circle cx="81" cy="39" r="3"/><circle cx="81" cy="47" r="3"/></g><circle cx="43" cy="46" r="3.6"/><path d="m14 57 24-10" stroke-width="2.5"/></g></svg></div><span>Snooker</span></li>
-      <li class="interest-tile alpine"><div class="interest-art"><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><path d="m18 62 27-45 16 24 12-16 28 37"/><path d="m35 34 10-17 11 17-10-5-5 7m23 1 9-12 9 13-9-4-4 4"/><path d="M35 68 81 51M48 73l46-17" stroke-width="2.5" stroke-linecap="round"/><path d="m58 49 11 17m-4-23 11 17" opacity=".5"/></g></svg></div><span>Skiing</span></li>
-    </ul>
-  </section>
+  <section class="beyond interests-v2 interests-v3" id="beyond" aria-labelledby="beyond-title">
+  <div class="interest-heading"><h2 id="beyond-title">Personal Interests</h2><small class="illustration-credit">AI-generated illustrations</small></div>
+  <ul class="interest-gallery">
+    <li class="interest-tile pitch" style="--sprite-x:0%;--sprite-y:0%"><div class="interest-art"><div class="interest-photo" aria-hidden="true"></div><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><circle cx="60" cy="43" r="26"/><path d="M60 31 72 40 68 54H52L48 40Z" fill="currentColor" opacity=".24"/><path d="M60 31V17M72 40l15-6M68 54l9 12M52 54l-9 12M48 40l-14-6"/><path d="m55 18-9 8-12 8m52 0-12-8-9-8M43 66l17 3 17-3"/></g></svg></div><span>Soccer</span></li>
+    <li class="interest-tile court" style="--sprite-x:50%;--sprite-y:0%"><div class="interest-art"><div class="interest-photo" aria-hidden="true"></div><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><circle cx="60" cy="43" r="26"/><path d="M34 43H86M60 17V69M42 24c20 12 20 26 0 38M78 24c-20 12-20 26 0 38"/></g></svg></div><span>Basketball</span></li>
+    <li class="interest-tile fairway" style="--sprite-x:100%;--sprite-y:0%"><div class="interest-art"><div class="interest-photo" aria-hidden="true"></div><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><path d="M62 57V13l26 10-26 10"/><ellipse cx="60" cy="64" rx="31" ry="7" stroke-dasharray="3 4"/><ellipse cx="62" cy="60" rx="7" ry="2.5" fill="currentColor" opacity=".3"/><circle cx="36" cy="54" r="5"/><path d="M34 53h.1m4 2h.1"/></g></svg></div><span>Golf</span></li>
+    <li class="interest-tile alpine" style="--sprite-x:0%;--sprite-y:50%"><div class="interest-art"><div class="interest-photo" aria-hidden="true"></div><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><path d="m18 62 27-45 16 24 12-16 28 37"/><path d="m35 34 10-17 11 17-10-5-5 7m23 1 9-12 9 13-9-4-4 4"/><path d="M29 64Q25 73 36 73L91 55Q100 50 95 45L36 65Q32 66 29 64Z" fill="currentColor" opacity=".32"/><path d="M29 64Q25 73 36 73L91 55Q100 50 95 45"/><path d="m48 60 5 9m22-18 5 9"/></g></svg></div><span>Snowboarding</span></li>
+    <li class="interest-tile track" style="--sprite-x:50%;--sprite-y:50%"><div class="interest-art"><div class="interest-photo" aria-hidden="true"></div><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><path d="M31 50c-11-12-4-29 10-32 12-2 19 8 30 5 13-5 25 1 25 12 0 8-12 10-17 16-6 7 0 16-10 20-10 4-12-11-22-10-7 1-11-4-16-11Z" stroke-width="8" opacity=".19"/><path d="M31 50c-11-12-4-29 10-32 12-2 19 8 30 5 13-5 25 1 25 12 0 8-12 10-17 16-6 7 0 16-10 20-10 4-12-11-22-10-7 1-11-4-16-11Z" stroke-dasharray="3 3"/><path d="m35 20 5 12m-9-8 4 10" stroke-width="2.5"/><path d="m85 34 8-3-4 8Z" fill="currentColor"/></g></svg></div><span>Racing</span></li>
+    <li class="interest-tile table" style="--sprite-x:100%;--sprite-y:50%"><div class="interest-art"><div class="interest-photo" aria-hidden="true"></div><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><rect x="25" y="18" width="70" height="50" rx="4"/><rect x="30" y="23" width="60" height="40" rx="2" opacity=".45"/><g fill="currentColor" stroke="none"><circle cx="30" cy="23" r="3"/><circle cx="90" cy="23" r="3"/><circle cx="30" cy="63" r="3"/><circle cx="90" cy="63" r="3"/><circle cx="60" cy="23" r="3"/><circle cx="60" cy="63" r="3"/><circle cx="75" cy="43" r="3.4"/><circle cx="81" cy="39" r="3"/><circle cx="81" cy="47" r="3"/></g><circle cx="43" cy="46" r="3.6"/><path d="m14 57 24-10" stroke-width="2.5"/></g></svg></div><span>Snooker</span></li>
+    <li class="interest-tile keys" style="--sprite-x:0%;--sprite-y:100%"><div class="interest-art"><div class="interest-photo" aria-hidden="true"></div><svg viewBox="0 0 120 86" aria-hidden="true" focusable="false"><path class="interest-cross" d="M9 12h10m-5-5v10M101 74h10m-5-5v10" stroke-width=".65" opacity=".45"/><g class="interest-drawing"><rect x="23" y="22" width="74" height="43" rx="3"/><path d="M33.5 23v42M44 23v42M54.5 23v42M65 23v42M75.5 23v42M86 23v42"/><path d="M30 23h7v24h-7zM40.5 23h7v24h-7zM61.5 23h7v24h-7zM72 23h7v24h-7zM82.5 23h7v24h-7z" fill="currentColor" stroke="none"/></g></svg></div><span>Piano</span></li>
+  </ul>
+</section>
 </main>
 
 <footer class="shell footer">
@@ -1317,6 +1337,15 @@ function createPlanner(){
   svg.addEventListener("keydown",e=>{const dirs={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]};if(!dirs[e.key])return;e.preventDefault();const [x,y]=dirs[e.key],p=pending||goal;target(p.x+x,p.y+y);});
   $("planning-reset").addEventListener("click",()=>{if(frame)cancelAnimationFrame(frame);frame=0;pending=null;render({...planner.initial});});
   render(goal);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){const ob=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){tree.classList.add("reveal");ob.disconnect();}},{threshold:.15});ob.observe(svg);}
+})();
+</script>
+<script>
+(() => {
+  const gallery=document.querySelector(".interests-v3");
+  if(!gallery)return;
+  const picture=new Image();
+  picture.onload=()=>gallery.classList.add("has-artwork");
+  picture.src="./interests.webp";
 })();
 </script>
 </body>
