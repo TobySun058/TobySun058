@@ -489,7 +489,7 @@ body{background-image:none;background-color:#f4f6f7}
 .interests-v3 .interest-tile:nth-child(-n+3){grid-column:span 4}
 .interests-v3 .interest-art{position:relative;aspect-ratio:16/9;border-radius:9px}
 .interests-v3 .interest-art svg{width:100%;height:100%}
-.interest-photo{position:absolute;inset:0;opacity:0;background-image:url("./interests.webp");background-position:var(--sprite-x) var(--sprite-y);background-size:300% 300%;background-repeat:no-repeat;transition:transform .35s ease}
+.interest-photo{position:absolute;inset:0;opacity:0;background-image:url("./interests.webp?v=46a42ab3");background-position:var(--sprite-x) var(--sprite-y);background-size:300% 300%;background-repeat:no-repeat;transition:transform .35s ease}
 .interests-v3.has-artwork .interest-photo{opacity:1}
 .interests-v3.has-artwork .interest-art svg{visibility:hidden}
 .interests-v3.has-artwork .interest-art{border:0}
@@ -1288,7 +1288,7 @@ function createPlanner(){
   if(!gallery)return;
   const picture=new Image();
   picture.onload=()=>gallery.classList.add("has-artwork");
-  picture.src="./interests.webp";
+  picture.src="./interests.webp?v=46a42ab3";
 })();
 </script>
 </body>
